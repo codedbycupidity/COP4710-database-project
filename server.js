@@ -12,7 +12,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 const dbConfig = {
   host: 'localhost',
   user: 'root',
-  password: '',
+  password: 'omgmcrose',
   database: 'online_retail',
   port: 3306
 };
@@ -115,6 +115,7 @@ app.put('/api/products/:code', async (req, res) => {
 
 app.delete('/api/products/:code', async (req, res) => {
   try {
+    await pool.query('DELETE FROM OrderItems WHERE StockCode = ?', [req.params.code]);
     await pool.query('DELETE FROM Products WHERE StockCode = ?', [req.params.code]);
     res.json({ message: 'Product deleted successfully' });
   } catch (err) {
